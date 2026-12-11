@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "streamguard"
+version = "0.1.0"
+description = "Ultra-fast streaming LLM guardrails: C++20 Aho-Corasick & finite-state PII/JSON inspection for Python token streams."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "streamguard contributors" },
+]
+keywords = [
+    "llm",
+    "guardrails",
+    "streaming",
+    "aho-corasick",
+    "pii-redaction",
+    "ai-safety",
+    "cpp20",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/streamguard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["python", "tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["streamguard"]
+mypy_path = "python"
