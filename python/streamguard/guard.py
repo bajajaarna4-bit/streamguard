@@ -92,11 +92,10 @@ class StreamGuard:
             if self.on_violation == "redact":
                 chunk = chunk.replace(pat, "[REDACTED]")
 
-        if self._json_validator is not None:
-            if err := self._json_validator.feed(chunk):
-                self._record_violation(
-                    GuardViolation(kind="invalid_json", rule="json_fsm", detail=err)
-                )
+        if self._json_validator is not None and (err := self._json_validator.feed(chunk)):
+            self._record_violation(
+                GuardViolation(kind="invalid_json", rule="json_fsm", detail=err)
+            )
 
         if not self.redact_pii:
             return chunk
